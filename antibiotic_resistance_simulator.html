@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>항생제 내성 세균 시뮬레이션 PRO</title>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <header>
+            <h1>🧫 항생제 내성 세균 시뮬레이션 PRO</h1>
+            <p>
+                자연선택과 항생제 내성의 원리를 시각적으로 학습해보자
+            </p>
+        </header>
+
+        <!-- 통계 카드 -->
+
+        <section class="stats">
+
+            <div class="card">
+                <h3>세대</h3>
+                <span id="generation">0</span>
+            </div>
+
+            <div class="card">
+                <h3>일반 세균</h3>
+                <span id="normalCount">950</span>
+            </div>
+
+            <div class="card">
+                <h3>내성 세균</h3>
+                <span id="resistantCount">50</span>
+            </div>
+
+            <div class="card">
+                <h3>내성 비율</h3>
+                <span id="resistantRatio">5%</span>
+            </div>
+
+        </section>
+
+        <!-- 메인 영역 -->
+
+        <section class="main-grid">
+
+            <!-- 설정 패널 -->
+
+            <aside class="control-panel">
+
+                <h2>⚙️ 시뮬레이션 설정</h2>
+
+                <label>
+                    초기 일반 세균 수
+                </label>
+
+                <input
+                    type="number"
+                    id="startNormal"
+                    value="950">
+
+                <label>
+                    초기 내성 세균 수
+                </label>
+
+                <input
+                    type="number"
+                    id="startResistant"
+                    value="50">
+
+                <label>
+                    항생제 강도
+                </label>
+
+                <input
+                    type="range"
+                    min="0"
+                    max="1"
+                    step="0.1"
+                    value="0.8"
+                    id="antibioticStrength">
+
+                <span id="strengthValue">
+                    0.8
+                </span>
+
+                <label>
+                    돌연변이율
+                </label>
+
+                <input
+                    type="range"
+                    min="0"
+                    max="0.05"
+                    step="0.005"
+                    value="0.01"
+                    id="mutationRate">
+
+                <span id="mutationValue">
+                    0.01
+                </span>
+
+                <div class="button-group">
+
+                    <button id="resetBtn">
+                        🔄 초기화
+                    </button>
+
+                    <button id="csvBtn">
+                        💾 CSV 저장
+                    </button>
+
+                </div>
+
+            </aside>
+
+            <!-- 시뮬레이션 영역 -->
+
+            <section class="simulation-section">
+
+                <h2>🧫 페트리 접시</h2>
+
+                <div id="petriDish">
+
+                    <div id="antibioticEffect"></div>
+
+                </div>
+
+                <div class="simulation-buttons">
+
+                    <button id="antibioticBtn">
+                        💊 항생제 투입
+                    </button>
+
+                    <button id="nextGenBtn">
+                        ▶ 다음 세대
+                    </button>
+
+                    <button id="autoBtn">
+                        ⏩ 자동 실행
+                    </button>
+
+                    <button id="stopBtn">
+                        ⏹ 정지
+                    </button>
+
+                </div>
+
+            </section>
+
+        </section>
+
+        <!-- 그래프 영역 -->
+
+        <section class="charts">
+
+            <div class="chart-card">
+
+                <h2>
+                    📈 개체 수 변화 그래프
+                </h2>
+
+                <canvas id="populationChart">
+
+                </canvas>
+
+            </div>
+
+            <div class="chart-card">
+
+                <h2>
+                    🍩 내성 비율 그래프
+                </h2>
+
+                <canvas id="ratioChart">
+
+                </canvas>
+
+            </div>
+
+        </section>
+
+        <!-- 학습 로그 -->
+
+        <section class="log-section">
+
+            <h2>
+                📚 학습 로그
+            </h2>
+
+            <div id="logBox">
+
+            </div>
+
+        </section>
+
+        <!-- 설명 패널 -->
+
+        <section class="explanation">
+
+            <h2>
+                🎓 자연선택 설명
+            </h2>
+
+            <p>
+                항생제가 투입되면 일반 세균은 많이 죽지만,
+                내성 세균은 살아남는다.
+            </p>
+
+            <p>
+                살아남은 내성 세균은 번식하며
+                집단 내 비율이 증가한다.
+            </p>
+
+            <p>
+                이러한 현상을 자연선택이라고 한다.
+            </p>
+
+        </section>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
